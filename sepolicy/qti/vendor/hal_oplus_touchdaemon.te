@@ -34,3 +34,5 @@ rw_dir_file(hal_oplus_touchdaemon, proc_horae)
 set_prop(hal_oplus_touchdaemon, system_oplus_touch_prop)
 set_prop(hal_oplus_touchdaemon, vendor_oplus_touch_prop)
 binder_call(hal_oplus_touchdaemon, hal_oplus_touch_aidl)
+
+set_prop(hal_oplus_touchdaemon, ctl_stop_prop)
