@@ -17,3 +17,5 @@ vendor_hal_attribute(oplus_touchdaemon)
 attribute hal_cryptoeng;
 attribute hal_cryptoeng_client;
 attribute hal_cryptoeng_server;
+
+vendor_hal_attribute(subsys)
