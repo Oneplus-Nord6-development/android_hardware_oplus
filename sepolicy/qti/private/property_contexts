@@ -65,6 +65,8 @@ sys.oplus_boot_mode                u:object_r:exported_system_prop:s0
 sys.oplus.radio.                   u:object_r:system_oplus_radio_prop:s0
 persist.radio.oplus.qcrild_start   u:object_r:exported_system_prop:s0
 
+ro.oplus.dailyota                   u:object_r:exported_default_prop:s0
+
 # Sensors
 vendor.sensors.als_correction.    u:object_r:vendor_sensors_als_prop:s0
 
