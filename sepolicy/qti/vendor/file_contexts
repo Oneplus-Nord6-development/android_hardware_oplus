@@ -230,3 +230,8 @@
 
 # Charger test kit
 /dev/chg_test_kit                     u:object_r:chg_test_kit_device:s0
+
+/(odm|vendor/odm)/bin/hw/vendor-oplus-hardware-touch-V2(-hbp5)?-service             u:object_r:hal_oplus_touch_aidl_exec:s0
+/dev/hbp0                                                                    u:object_r:oplus_touchdaemon_device:s0
+/dev/hbp1                                                                    u:object_r:oplus_touchdaemon_device:s0
+/dev/hbp_core(/.*)?                                                          u:object_r:oplus_touchdaemon_device:s0
