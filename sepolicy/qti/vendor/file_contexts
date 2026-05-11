@@ -97,6 +97,9 @@
 # Media
 /sys/devices/soc0/subset_parts          u:object_r:vendor_sysfs_mediacodec:s0
 
+# MDM feature
+/(odm|vendor/odm)/bin/hw/mdm_feature    u:object_r:oplus_mdm_feature_exec:s0
+/dev/mdmfeature                         u:object_r:oplus_mdmfeature_device:s0
 # NFC
 /(odm|vendor/odm)/bin/hw/vendor\.qti\.esepowermanager@1\.1-service          u:object_r:vendor_hal_esepowermanager_qti_exec:s0
 /(odm|vendor/odm)/bin/hw/vendor\.qti\.secure_element@1\.2-service           u:object_r:hal_secure_element_default_exec:s0
