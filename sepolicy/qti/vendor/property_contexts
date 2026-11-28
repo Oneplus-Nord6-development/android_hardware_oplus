@@ -60,6 +60,7 @@ vendor.thermal-engine.completed    u:object_r:vendor_thermal_engine_prop:s0
 vendor.oplus.touch.          u:object_r:vendor_oplus_touch_prop:s0
 vendor.oplus.touchDaemon.    u:object_r:vendor_oplus_touch_prop:s0
 vendor.touchdaemon.          u:object_r:vendor_oplus_touch_prop:s0
+persist.vendor.high_touch_rate    u:object_r:vendor_oplus_touch_prop:s0
 
 # URCC
 vendor.oplus.urcc.started    u:object_r:vendor_oplus_urcc_prop:s0

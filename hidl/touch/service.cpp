@@ -17,6 +17,8 @@
 #define LOG_TAG "vendor.lineage.touch@1.0-service.oplus"
 
 #include <android-base/logging.h>
+#include <android-base/properties.h>
+#include <thread>
 #include <hidl/HidlTransportSupport.h>
 #include "HighTouchPollingRate.h"
 #include "TouchscreenGesture.h"
@@ -43,6 +45,15 @@ int main() {
     if (gestureService->registerAsService() != android::OK) {
         LOG(WARNING) << "Can't register TouchscreenGesture HAL service";
     }
+
+#ifdef HTPR_ENABLE_NODE
+    std::thread([htpr = highToushPollingRateService] {
+        for (bool enabled = true;; enabled = !enabled) {
+            android::base::WaitForProperty("persist.vendor.high_touch_rate", enabled ? "1" : "0");
+            htpr->setEnabled(enabled);
+        }
+    }).detach();
+#endif
 
     joinRpcThreadpool();
 

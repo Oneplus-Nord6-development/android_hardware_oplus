@@ -20,12 +20,27 @@
 
 #include <android-base/file.h>
 
+#ifdef HTPR_ENABLE_NODE
+#include <aidl/vendor/oplus/hardware/touch/IOplusTouch.h>
+#include <android/binder_manager.h>
+
+using ::aidl::vendor::oplus::hardware::touch::IOplusTouch;
+#endif
+
 using ::android::base::ReadFileToString;
 using ::android::base::WriteStringToFile;
 
 namespace {
 
 constexpr const char* kGameSwitchEnablePath = "/proc/touchpanel/game_switch_enable";
+
+#ifdef HTPR_ENABLE_NODE
+std::shared_ptr<IOplusTouch> getOplusTouch() {
+    static const auto service = IOplusTouch::fromBinder(ndk::SpAIBinder(AServiceManager_waitForService(
+            (std::string(IOplusTouch::descriptor) + "/default").c_str())));
+    return service;
+}
+#endif
 
 }  // anonymous namespace
 
@@ -37,11 +52,26 @@ namespace implementation {
 
 Return<bool> HighTouchPollingRate::isEnabled() {
     std::string value;
+#ifdef HTPR_ENABLE_NODE
+    const auto touch = getOplusTouch();
+    return touch && touch->touchReadNodeFile(0, HTPR_ENABLE_NODE, &value).isOk() &&
+           !value.empty() && value[0] != '0';
+#else
     return ReadFileToString(kGameSwitchEnablePath, &value) && value[0] != '0';
+#endif
 }
 
 Return<bool> HighTouchPollingRate::setEnabled(bool enabled) {
+#ifdef HTPR_ENABLE_NODE
+    const auto touch = getOplusTouch();
+    int result = 0;
+    return touch &&
+           touch->touchWriteNodeFile(0, HTPR_ENABLE_NODE, enabled ? HTPR_ENABLE_VALUE : "0", &result)
+                   .isOk() &&
+           result >= 0;
+#else
     return WriteStringToFile(enabled ? "1" : "0", kGameSwitchEnablePath, true);
+#endif
 }
 
 }  // namespace implementation

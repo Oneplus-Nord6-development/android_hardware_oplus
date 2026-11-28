@@ -38,4 +38,11 @@ cc_binary {
         "vendor.oplus.hardware.touch-V1-ndk",
         "libbinder_ndk",
     ],
+    cflags: select(soong_config_variable("OPLUS_LINEAGE_TOUCH_HAL", "HTPR_ENABLE_NODE"), {
+        any @ node: ["-DHTPR_ENABLE_NODE=" + node],
+        default: [],
+    }) + select(soong_config_variable("OPLUS_LINEAGE_TOUCH_HAL", "HTPR_ENABLE_VALUE"), {
+        any @ value: ["-DHTPR_ENABLE_VALUE=\"" + value + "\""],
+        default: ["-DHTPR_ENABLE_VALUE=\"1\""],
+    }),
 }

@@ -4,3 +4,5 @@ allow hal_lineage_touch_default hal_oplus_touch_aidl_service:service_manager fin
 binder_call(hal_lineage_touch_default, servicemanager)
 binder_call(hal_lineage_touch_default, hal_oplus_touch_aidl)
 
+
+get_prop(hal_lineage_touch_default, vendor_oplus_touch_prop)
