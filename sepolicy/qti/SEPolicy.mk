@@ -46,4 +46,4 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS := $(shell echo $(SYSTEM_EXT_PRIVATE_SEPOLICY_D
 PRODUCT_PUBLIC_SEPOLICY_DIRS := $(shell echo $(PRODUCT_PUBLIC_SEPOLICY_DIRS) | tr ' ' '\n' | sort -u | tr '\n' ' ')
 PRODUCT_PRIVATE_SEPOLICY_DIRS := $(shell echo $(PRODUCT_PRIVATE_SEPOLICY_DIRS) | tr ' ' '\n' | sort -u | tr '\n' ' ')
 
-BOARD_VENDOR_SEPOLICY_DIRS := $(shell echo $(BOARD_VENDOR_SEPOLICY_DIRS) | tr ' ' '\n' | sort -u | tr '\n' ' ')
+BOARD_VENDOR_SEPOLICY_DIRS := $(shell echo $(BOARD_VENDOR_SEPOLICY_DIRS) | tr ' ' '\n' | awk '!seen[$$0]++' | tr '\n' ' ')
