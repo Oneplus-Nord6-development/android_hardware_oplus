@@ -29,11 +29,13 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
     hardware/oplus/sepolicy/qti/public/common-um
 endif
 
-ifeq ($(TARGET_BOARD_PLATFORM),pineapple)
+ifneq ($(filter pineapple sun,$(TARGET_BOARD_PLATFORM)),)
     BOARD_SEPOLICY_M4DEFS += \
         vendor_hal_drm_widevine_exec=hal_drm_widevine_exec \
         vendor_hal_esepowermanager_qti_exec=hal_secure_element_default_exec
+endif
 
+ifeq ($(TARGET_BOARD_PLATFORM),pineapple)
     BOARD_VENDOR_SEPOLICY_DIRS += \
         hardware/oplus/sepolicy/qti/vendor/sm8650
 endif
