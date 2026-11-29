@@ -36,3 +36,10 @@ set_prop(hal_oplus_touchdaemon, vendor_oplus_touch_prop)
 binder_call(hal_oplus_touchdaemon, hal_oplus_touch_aidl)
 
 set_prop(hal_oplus_touchdaemon, ctl_stop_prop)
+
+binder_call(hal_oplus_touchdaemon, system_server)
+hal_client_domain(hal_oplus_touchdaemon, vendor_hal_oplus_touch)
+
+allow hal_oplus_touchdaemon fwk_stats_service:service_manager find;
+
+hal_client_domain(hal_oplus_touchdaemon, hal_fingerprint)

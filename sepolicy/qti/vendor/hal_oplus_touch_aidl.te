@@ -31,3 +31,7 @@ allow hal_oplus_touch_aidl vendor_persist_oplus_touch_file:file create_file_perm
 rw_dir_file(hal_oplus_touch_aidl, vendor_sysfs_usb_supply)
 set_prop(hal_oplus_touch_aidl, system_oplus_touch_prop)
 set_prop(hal_oplus_touch_aidl, vendor_oplus_touch_prop)
+
+allow hal_oplus_touch_aidl self:capability sys_nice;
+
+binder_call(vendor_hal_oplus_touch_server, vendor_hal_oplus_touch_client)
