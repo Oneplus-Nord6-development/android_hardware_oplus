@@ -59,6 +59,19 @@ Return<bool> TouchscreenGesture::setGestureEnabled(const Gesture& gesture, bool 
         return false;
     }
 
+    const uint32_t bit = 1U << gestureId;
+    return updateGestureMask(enabled ? bit : 0, enabled ? 0 : bit);
+}
+
+void TouchscreenGesture::applyAlwaysOnGestures() {
+    if (kAlwaysOnGestures) {
+        updateGestureMask(kAlwaysOnGestures, 0);
+    }
+}
+
+bool TouchscreenGesture::updateGestureMask(uint32_t set, uint32_t clear) {
+    std::lock_guard<std::mutex> lock(mLock);
+
     // Connect to IOplusTouch
     const std::string instance = std::string() + IOplusTouch::descriptor + "/default";
     mTouchService = IOplusTouch::fromBinder(
@@ -68,36 +81,32 @@ Return<bool> TouchscreenGesture::setGestureEnabled(const Gesture& gesture, bool 
         return true;
     }
 
-    // Read current value. HBP does not provide the legacy double_tap_enable_indep
-    // node, so an empty value is expected on this platform.
+    // Read current value; fall back to the cached mask when the node is unreadable (HBP).
     std::string tmp;
     const auto readStatus = mTouchService->touchReadNodeFile(0, 21, &tmp);
     tmp = Trim(tmp);
-    if (!readStatus.isOk() || tmp.empty()) {
+    if (readStatus.isOk() && !tmp.empty()) {
+        char* end = nullptr;
+        errno = 0;
+        const long parsed = std::strtol(tmp.c_str(), &end, 16);
+        if (errno == 0 && end != tmp.c_str() && *end == '\0' && parsed >= 0 &&
+            parsed <= std::numeric_limits<uint32_t>::max()) {
+            mGestureMask = static_cast<uint32_t>(parsed);
+        } else {
+            LOG(WARNING) << "invalid gesture mask value '" << tmp << "'; using cached mask";
+            if (!kAlwaysOnGestures) return true;
+        }
+    } else if (!kAlwaysOnGestures) {
         LOG(INFO) << "gesture mask node unavailable; accepting software gesture state";
         return true;
     }
 
-    char* end = nullptr;
-    errno = 0;
-    const long parsed = std::strtol(tmp.c_str(), &end, 16);
-    if (errno != 0 || end == tmp.c_str() || *end != '\0' ||
-        parsed < 0 || parsed > std::numeric_limits<uint32_t>::max()) {
-        LOG(WARNING) << "invalid gesture mask value '" << tmp << "'; accepting software state";
-        return true;
-    }
-
-    uint32_t contents = static_cast<uint32_t>(parsed);
-    if (enabled) {
-        contents |= (1U << gestureId);
-    } else {
-        contents &= ~(1U << gestureId);
-    }
+    mGestureMask = ((mGestureMask | set) & ~clear) | kAlwaysOnGestures;
 
     int result = 0;
     // Always keep gestures enabled and persist the mask.
     mTouchService->touchWriteNodeFile(0, 1, "1", &result);
-    mTouchService->touchWriteNodeFile(0, 21, std::to_string(contents), &result);
+    mTouchService->touchWriteNodeFile(0, 21, std::to_string(mGestureMask), &result);
 
     return true;
 }

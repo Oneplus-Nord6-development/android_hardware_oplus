@@ -41,6 +41,9 @@ cc_binary {
     cflags: select(soong_config_variable("OPLUS_LINEAGE_TOUCH_HAL", "HTPR_ENABLE_NODE"), {
         any @ node: ["-DHTPR_ENABLE_NODE=" + node],
         default: [],
+    }) + select(soong_config_variable("OPLUS_LINEAGE_TOUCH_HAL", "ALWAYS_ON_TAPS"), {
+        true: ["-DALWAYS_ON_TAPS"],
+        default: [],
     }) + select(soong_config_variable("OPLUS_LINEAGE_TOUCH_HAL", "HTPR_ENABLE_VALUE"), {
         any @ value: ["-DHTPR_ENABLE_VALUE=\"" + value + "\""],
         default: ["-DHTPR_ENABLE_VALUE=\"1\""],

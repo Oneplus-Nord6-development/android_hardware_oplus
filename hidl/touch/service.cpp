@@ -34,7 +34,7 @@ using vendor::lineage::touch::V1_0::implementation::TouchscreenGesture;
 
 int main() {
     sp<IHighTouchPollingRate> highToushPollingRateService = new HighTouchPollingRate();
-    sp<ITouchscreenGesture> gestureService = new TouchscreenGesture();
+    sp<TouchscreenGesture> gestureService = new TouchscreenGesture();
 
     configureRpcThreadpool(1, true /*callerWillJoin*/);
 
@@ -45,6 +45,8 @@ int main() {
     if (gestureService->registerAsService() != android::OK) {
         LOG(WARNING) << "Can't register TouchscreenGesture HAL service";
     }
+
+    std::thread([gestureService] { gestureService->applyAlwaysOnGestures(); }).detach();
 
 #ifdef HTPR_ENABLE_NODE
     std::thread([htpr = highToushPollingRateService] {

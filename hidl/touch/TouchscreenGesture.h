@@ -17,6 +17,8 @@
 #pragma once
 
 #include <aidl/vendor/oplus/hardware/touch/IOplusTouch.h>
+
+#include <mutex>
 #include <hidl/MQDescriptor.h>
 #include <hidl/Status.h>
 #include <vendor/lineage/touch/1.0/ITouchscreenGesture.h>
@@ -38,6 +40,8 @@ class TouchscreenGesture : public ITouchscreenGesture {
     // Methods from ::vendor::lineage::touch::V1_0::ITouchscreenGesture follow.
     Return<void> getSupportedGestures(getSupportedGestures_cb resultCb) override;
     Return<bool> setGestureEnabled(const Gesture& gesture, bool enabled) override;
+
+    void applyAlwaysOnGestures();
 
   private:
     // See: drivers/input/touchscreen/oplus_touchscreen_v2/touchpanel_common.h
@@ -91,7 +95,15 @@ class TouchscreenGesture : public ITouchscreenGesture {
         return ((1 << head) | ... | (1 << tail));
     }
     static const int kSupportedGestures;
+#ifdef ALWAYS_ON_TAPS
+    static constexpr uint32_t kAlwaysOnGestures = (1U << kGestureDoubleTap) | (1U << kGestureSingleTap);
+#else
+    static constexpr uint32_t kAlwaysOnGestures = 0;
+#endif
+    bool updateGestureMask(uint32_t set, uint32_t clear);
     std::shared_ptr<IOplusTouch> mTouchService;
+    uint32_t mGestureMask = kAlwaysOnGestures;
+    std::mutex mLock;
 };
 
 }  // namespace implementation
