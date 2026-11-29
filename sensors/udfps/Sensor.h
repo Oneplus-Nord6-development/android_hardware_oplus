@@ -144,6 +144,7 @@ static const char* doubleTapPaths[] = {
   "/sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a90000.spi/spi_master/spi1/spi1.0/synaptics_tcm_hbp.0/double_tap_pressed",
   "/proc/touchpanel/i2c/double_tap_pressed",
   "/sys/devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a90000.spi/spi_master/spi0/spi0.0/synaptics_tcm_hbp.0/double_tap_pressed",
+  "/sys/devices/virtual/hbp_core/hbp0/double_tap_pressed",
   NULL
 };
 
@@ -163,6 +164,7 @@ static const char* singleTapPaths[] = {
   "/sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a90000.spi/spi_master/spi1/spi1.0/synaptics_tcm_hbp.0/single_tap_pressed",
   "/proc/touchpanel/i2c/single_tap_pressed",
   "/sys/devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a90000.spi/spi_master/spi0/spi0.0/synaptics_tcm_hbp.0/single_tap_pressed",
+  "/sys/devices/virtual/hbp_core/hbp0/single_tap_pressed",
   NULL
 };
 
