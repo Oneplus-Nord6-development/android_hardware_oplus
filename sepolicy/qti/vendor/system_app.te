@@ -4,3 +4,6 @@ allow system_app sysfs_kprofiles:file rw_file_perms;
 # Allow passthrough charge interface to be adjusted by a system app
 allow system_app vendor_sysfs_usb_supply:dir r_dir_perms;
 allow system_app vendor_sysfs_usb_supply:file rw_file_perms;
+
+# Baseband version
+get_prop(system_app, vendor_mpss_version_prop)

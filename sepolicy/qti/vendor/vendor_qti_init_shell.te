@@ -16,3 +16,6 @@ allow vendor_qti_init_shell vendor_olog_file:dir rw_dir_perms;
 create_dir_file(vendor_qti_init_shell, mnt_vendor_file)
 
 set_prop(vendor_qti_init_shell, vendor_oplus_thermal_prop)
+
+# Modem build ID
+set_prop(vendor_qti_init_shell, vendor_mpss_version_prop)
